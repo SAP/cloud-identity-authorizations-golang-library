@@ -126,14 +126,13 @@ func (b *BundleLoader) BundleRequest(ctx context.Context, client *http.Client) e
 		b.handleError(fmt.Errorf("unexpected status code %d: %s", resp.StatusCode, body))
 		return fmt.Errorf("unexpected status code %d: %s", resp.StatusCode, body)
 	}
-	b.lastEtag = resp.Header.Get("ETag")
-
 	dcn, assignments, err := ReadBundleTarGz(resp.Body)
 	if err != nil {
 		return err
 	}
 	b.DCNChannel <- dcn
 	b.AssignmentsChannel <- assignments
+	b.lastEtag = resp.Header.Get("ETag")
 	return nil
 }
 
