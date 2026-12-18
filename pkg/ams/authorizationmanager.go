@@ -139,7 +139,7 @@ func newAuthorizationManagerForIAS(
 ) (*AuthorizationManager, error) {
 	// parse the cert and key
 
-	stringURL, err := url.JoinPath(bundleUrl, amsInstanceID+".dcn.tar.gz")
+	stringURL, err := url.JoinPath(bundleUrl, url.PathEscape(amsInstanceID+".dcn.tar.gz"))
 	if err != nil {
 		return nil, err
 	}
